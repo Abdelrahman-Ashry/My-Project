@@ -33,10 +33,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 h1{position:relative;font-weight:700;font-size:clamp(2.1rem,8.5vw,4.6rem);line-height:1.7;text-align:center;padding:0 24px;
   color:#fff;text-shadow:0 0 18px rgba(255,111,156,.8),0 0 40px rgba(255,111,156,.45)}
 h1 span{display:inline-block;opacity:0;transform:translateY(18px) scale(.9);filter:blur(8px)}
-body.go h1 span{animation:rise 1.4s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(2s + var(--i)*.55s)}
+body.go h1 span{animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(1s + var(--i)*.25s)}
 @keyframes rise{to{opacity:1;transform:none;filter:blur(0)}}
 .line{width:0;height:1px;margin-top:30px;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
-body.go .line{animation:grow 2s 4.2s ease forwards}
+body.go .line{animation:grow 1.2s 2.4s ease forwards}
 @keyframes grow{to{width:min(60vw,320px)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
