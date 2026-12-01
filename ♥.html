@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>♥</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#2a0a1e; --bg2:#12040d; --rose:#ff6f9c; --blush:#ffdbe6; --gold:#f2c98a; --glow:rgba(255,111,156,.55);
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg1:#2a0a1e;--bg2:#12040d}}
+:root[data-theme="dark"]{--bg1:#2a0a1e;--bg2:#12040d}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--bg2);color:var(--blush);font-family:'Aref Ruqaa','Amiri','Traditional Arabic',serif}
+.scene{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  background:radial-gradient(ellipse at 50% 35%,var(--bg1) 0%,var(--bg2) 75%);transition:opacity 1.6s ease,visibility 1.6s}
+#s2{opacity:0;visibility:hidden}
+body.go #s1{opacity:0;visibility:hidden}
+body.go #s2{opacity:1;visibility:visible}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.aura{position:absolute;width:min(70vw,460px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,var(--glow),transparent 65%);filter:blur(30px);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.18);opacity:.7}}
+.heart{width:min(30vw,150px);position:relative;filter:drop-shadow(0 0 22px var(--rose));animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(.98)}45%{transform:scale(1.08)}}
+#start{position:relative;margin-top:56px;padding:16px 64px;font:700 22px 'Cormorant Garamond',serif;font-style:italic;letter-spacing:.14em;
+  color:var(--blush);background:rgba(255,111,156,.08);border:1px solid var(--gold);border-radius:999px;cursor:pointer;
+  box-shadow:0 0 28px rgba(255,111,156,.35),inset 0 0 18px rgba(255,111,156,.18);transition:transform .35s,box-shadow .35s,background .35s}
+#start:hover,#start:focus-visible{transform:scale(1.07);background:rgba(255,111,156,.2);box-shadow:0 0 50px var(--rose),inset 0 0 22px rgba(255,111,156,.35);outline:none}
+#s2 .heart{width:min(22vw,96px);margin-bottom:34px}
+h1{position:relative;font-weight:700;font-size:clamp(2.1rem,8.5vw,4.6rem);line-height:1.7;text-align:center;padding:0 24px;
+  color:#fff;text-shadow:0 0 18px rgba(255,111,156,.8),0 0 40px rgba(255,111,156,.45)}
+h1 span{display:inline-block;opacity:0;transform:translateY(18px) scale(.9);filter:blur(8px)}
+body.go h1 span{animation:rise 1.4s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(2s + var(--i)*.55s)}
+@keyframes rise{to{opacity:1;transform:none;filter:blur(0)}}
+.line{width:0;height:1px;margin-top:30px;background:linear-gradient(90deg,transparent,var(--gold),transparent);position:relative}
+body.go .line{animation:grow 2s 4.2s ease forwards}
+@keyframes grow{to{width:min(60vw,320px)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main class="scene" id="s1">
+  <div class="aura"></div>
+  <svg class="heart" viewBox="0 0 100 90" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb3cb"/><stop offset="1" stop-color="#ff3f7a"/></linearGradient></defs>
+    <path fill="url(#g)" d="M50 86C20 62 3 46 3 28 3 14 14 4 27 4c9 0 17 5 23 13C56 9 64 4 73 4c13 0 24 10 24 24 0 18-17 34-47 58z"/>
+  </svg>
+  <button id="start" type="button">Start</button>
+</main>
+
+<section class="scene" id="s2">
+  <div class="aura"></div>
+  <svg class="heart" viewBox="0 0 100 90" aria-hidden="true">
+    <path fill="url(#g)" d="M50 86C20 62 3 46 3 28 3 14 14 4 27 4c9 0 17 5 23 13C56 9 64 4 73 4c13 0 24 10 24 24 0 18-17 34-47 58z"/>
+  </svg>
+  <h1><span style="--i:0">أنا</span> <span style="--i:1">بحبك</span> <span style="--i:2">يا</span> <span style="--i:3">طفلتي</span> <span style="--i:4">الصغيرة</span></h1>
+  <div class="line"></div>
+</section>
+
+<script>
+(function(){
+  var c=document.getElementById('fx'),x=c.getContext('2d'),W,H,P=[],mode=0;
+  function size(){var d=window.devicePixelRatio||1;W=c.width=innerWidth*d;H=c.height=innerHeight*d;}
+  size();addEventListener('resize',size);
+  function mk(init){
+    var d=window.devicePixelRatio||1;
+    return {x:Math.random()*W,y:init?Math.random()*H:-30*d,r:(6+Math.random()*12)*d,v:(.4+Math.random()*1.1)*d,
+            s:(Math.random()-.5)*.6*d,a:Math.random()*6.28,w:(Math.random()-.5)*.03,o:.25+Math.random()*.6,
+            h:Math.random()<.35}
+  }
+  for(var i=0;i<55;i++)P.push(mk(true));
+  function petal(p){
+    x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=p.o;
+    if(p.h){
+      x.fillStyle='#ff6f9c';x.beginPath();var r=p.r*.6;
+      x.moveTo(0,r*.9);x.bezierCurveTo(-r*2,-r*.2,-r*.8,-r*1.6,0,-r*.5);x.bezierCurveTo(r*.8,-r*1.6,r*2,-r*.2,0,r*.9);x.fill();
+    }else{
+      var g=x.createRadialGradient(0,0,0,0,0,p.r);g.addColorStop(0,'#ffdbe6');g.addColorStop(1,'#ff6f9c');
+      x.fillStyle=g;x.beginPath();x.ellipse(0,0,p.r*.55,p.r,0,0,6.28);x.fill();
+    }
+    x.restore();
+  }
+  function loop(){
+    x.clearRect(0,0,W,H);
+    P.forEach(function(p,i){
+      p.y+=p.v*(mode?1.25:1);p.x+=p.s+Math.sin(p.y/80)*.5;p.a+=p.w;
+      if(p.y>H+40)P[i]=mk(false);petal(p);
+    });
+    requestAnimationFrame(loop);
+  }
+  loop();
+  var b=document.getElementById('start');
+  b.addEventListener('click',function(){
+    document.body.classList.add('go');mode=1;
+    for(var i=0;i<30;i++)P.push(mk(true));
+  });
+})();
+</script>
+</body>
+</html>
